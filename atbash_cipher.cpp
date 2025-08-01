@@ -6,7 +6,7 @@ std::string encode(const std::string& plain_text) {
     std::string encoded;
 
     for (char c : plain_text) {
-        encoded += 'z' - (c - 'a');
+        encoded += 'z' - (std::tolower(c) - 'a');
     }
 
     return encoded;

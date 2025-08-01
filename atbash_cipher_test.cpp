@@ -17,6 +17,10 @@ TEST_CASE("encode_multiple_characters") {
     REQUIRE("zycba" == atbash_cipher::encode("abxyz"));
 }
 
+TEST_CASE("encode_capital_characters") {
+    REQUIRE("zycba" == atbash_cipher::encode("ABXYZ"));
+}
+
 #if defined(EXERCISM_RUN_ALL_TESTS)
 TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
 
