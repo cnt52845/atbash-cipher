@@ -3,10 +3,13 @@
 namespace atbash_cipher {
 
 std::string encode(const std::string& plain_text) {
-    if (plain_text.empty()) {
-        return "";
+    std::string encoded;
+
+    for (char c : plain_text) {
+        encoded += 'z' - (c - 'a');
     }
-    return "z";
+
+    return encoded;
 }
 
 std::string decode(const std::string& /*encoded_text*/) {
