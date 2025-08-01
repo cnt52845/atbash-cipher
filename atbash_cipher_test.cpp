@@ -9,6 +9,10 @@ TEST_CASE("encode_empty_string") {
     REQUIRE("" == atbash_cipher::encode(""));
 }
 
+TEST_CASE("encode_one_character") {
+    REQUIRE("z" == atbash_cipher::encode("a"));
+}
+
 #if defined(EXERCISM_RUN_ALL_TESTS)
 TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
 
