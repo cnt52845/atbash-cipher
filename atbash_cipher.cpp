@@ -6,10 +6,12 @@ std::string encode(const std::string& plain_text) {
     std::string encoded;
 
     for (char c : plain_text) {
-        if (std::isalpha(c)) {
-            encoded += 'z' - (std::tolower(c) - 'a');
-        } else {
-            encoded += c;
+        if (std::isalnum(c)) {
+            if (std::isalpha(c)) {
+                encoded += 'z' - (std::tolower(c) - 'a');
+            } else {
+                encoded += c;
+            }
         }
     }
 

@@ -25,6 +25,10 @@ TEST_CASE("encode_digits") {
     REQUIRE("z123a" == atbash_cipher::encode("A123z"));
 }
 
+TEST_CASE("encode_ignored_non_alphanumeric_characters") {
+    REQUIRE("zycba" == atbash_cipher::encode("ab ,#& xyz"));
+}
+
 #if defined(EXERCISM_RUN_ALL_TESTS)
 TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
 
