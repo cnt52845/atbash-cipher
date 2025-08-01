@@ -33,7 +33,9 @@ std::string decode(const std::string& encoded_text) {
     std::string decoded;
 
     for (char c : encoded_text) {
-        decoded += atbash_transform(c);
+        if (std::isalnum(c)) {
+            decoded += atbash_transform(c);
+        }
     }
 
     return decoded;
