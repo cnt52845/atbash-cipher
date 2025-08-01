@@ -7,6 +7,9 @@ std::string encode(const std::string& plain_text) {
 
     for (char c : plain_text) {
         if (std::isalnum(c)) {
+            if (encoded.length() % 6 == 5) {
+                encoded += ' ';
+            }
             if (std::isalpha(c)) {
                 encoded += 'z' - (std::tolower(c) - 'a');
             } else {

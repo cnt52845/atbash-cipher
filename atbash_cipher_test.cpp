@@ -29,6 +29,10 @@ TEST_CASE("encode_ignored_non_alphanumeric_characters") {
     REQUIRE("zycba" == atbash_cipher::encode("ab ,#& xyz"));
 }
 
+TEST_CASE("encode_more_than_5_characters_splitted_by_spaces") {
+    REQUIRE("zyxcb a" == atbash_cipher::encode("abcxyz"));
+}
+
 #if defined(EXERCISM_RUN_ALL_TESTS)
 TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
 
