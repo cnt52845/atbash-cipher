@@ -42,6 +42,10 @@ TEST_CASE("decode_one_character") {
     REQUIRE("a" == atbash_cipher::decode("z"));
 }
 
+TEST_CASE("decode_multiple_characters") {
+    REQUIRE("abxyz" == atbash_cipher::decode("zycba"));
+}
+
 #if defined(EXERCISM_RUN_ALL_TESTS)
 TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
 

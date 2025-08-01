@@ -30,10 +30,13 @@ std::string encode(const std::string& plain_text) {
 }
 
 std::string decode(const std::string& encoded_text) {
-    if (encoded_text.empty()) {
-        return "";
+    std::string decoded;
+
+    for (char c : encoded_text) {
+        decoded += atbash_transform(c);
     }
-    return "a";
+
+    return decoded;
 }
 
 }  // namespace atbash_cipher
