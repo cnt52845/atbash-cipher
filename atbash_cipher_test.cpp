@@ -38,6 +38,10 @@ TEST_CASE("decode_empty_string") {
     REQUIRE("" == atbash_cipher::decode(""));
 }
 
+TEST_CASE("decode_one_character") {
+    REQUIRE("a" == atbash_cipher::decode("z"));
+}
+
 #if defined(EXERCISM_RUN_ALL_TESTS)
 TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
 
