@@ -2,9 +2,10 @@
 
 namespace atbash_cipher {
 
+static constexpr size_t GROUP_SIZE = 5;
+
 inline bool should_insert_space(const std::string& encoded) {
-    static constexpr size_t group_size = 5;
-    return (encoded.length() % (group_size + 1) == group_size);
+    return (encoded.length() % (GROUP_SIZE + 1) == GROUP_SIZE);
 }
 
 inline char atbash_transform(char c) {

@@ -50,7 +50,7 @@ TEST_CASE("decode_more_than_5_characters") {
     REQUIRE("ab56yz" == atbash_cipher::decode("zy56b a"));
 }
 
-#if defined(EXERCISM_RUN_ALL_TESTS)
+#if 1//defined(EXERCISM_RUN_ALL_TESTS)
 TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
 
 TEST_CASE("encode_no") { REQUIRE("ml" == atbash_cipher::encode("no")); }
