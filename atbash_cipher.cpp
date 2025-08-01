@@ -2,11 +2,11 @@
 
 namespace atbash_cipher {
 
-std::string encode(const std::string& /*text*/) {
+std::string encode(const std::string& /*plain_text*/) {
     return "";
 }
-    
-std::string decode(const std::string& /*encrypted*/) {
+
+std::string decode(const std::string& /*encoded_text*/) {
     return "";
 }
 

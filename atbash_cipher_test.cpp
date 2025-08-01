@@ -5,9 +5,13 @@
 #include "test/catch.hpp"
 #endif
 
-TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
+TEST_CASE("encode_empty_string") {
+    REQUIRE("" == atbash_cipher::encode(""));
+}
 
 #if defined(EXERCISM_RUN_ALL_TESTS)
+TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
+
 TEST_CASE("encode_no") { REQUIRE("ml" == atbash_cipher::encode("no")); }
 
 TEST_CASE("encode_OMG") { REQUIRE("lnt" == atbash_cipher::encode("OMG")); }
