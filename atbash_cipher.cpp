@@ -9,22 +9,24 @@ inline bool should_insert_space(const std::string& encoded) {
 }
 
 inline char atbash_transform(char c) {
-    if (std::isalpha(c)) {
-        return 'z' - (std::tolower(c) - 'a');
+    if (!std::isalpha(c)) {
+        return c;
     }
-    return c;
+    return 'z' - (std::tolower(c) - 'a');
 }
 
 std::string encode(const std::string& plain_text) {
     std::string encoded;
 
     for (char c : plain_text) {
-        if (std::isalnum(c)) {
-            if (should_insert_space(encoded)) {
-                encoded += ' ';
-            }
-            encoded += atbash_transform(c);
+        if (!std::isalnum(c)) {
+            continue;
         }
+
+        if (should_insert_space(encoded)) {
+            encoded += ' ';
+        }
+        encoded += atbash_transform(c);
     }
 
     return encoded;
