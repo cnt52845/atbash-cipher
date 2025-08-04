@@ -8,8 +8,8 @@ inline bool should_insert_space(const std::string& encoded) {
     return (encoded.length() % (GROUP_SIZE + 1) == GROUP_SIZE);
 }
 
-size_t estimate_encoded_size(const std::string& /*plain_text*/) {
-    return 0;
+size_t estimate_encoded_size(const std::string& plain_text) {
+    return plain_text.length();
 }
 
 inline char atbash_transform(char c) {

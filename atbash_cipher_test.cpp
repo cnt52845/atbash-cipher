@@ -37,6 +37,9 @@ TEST_CASE("estimate_encoded_size_of_empty_string") {
     REQUIRE(0 == atbash_cipher::estimate_encoded_size(""));
 }
 
+TEST_CASE("estimate_encoded_size_of_short_string") {
+    REQUIRE(4 == atbash_cipher::estimate_encoded_size("abcd"));
+}
 
 
 TEST_CASE("decode_empty_string") {
