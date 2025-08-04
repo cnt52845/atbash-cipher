@@ -33,6 +33,11 @@ TEST_CASE("encode_more_than_5_characters_splitted_by_spaces") {
     REQUIRE("zyxcb a" == atbash_cipher::encode("abcxyz"));
 }
 
+TEST_CASE("estimate_encoded_size_of_empty_string") {
+    REQUIRE(0 == atbash_cipher::estimate_encoded_size(""));
+}
+
+
 
 TEST_CASE("decode_empty_string") {
     REQUIRE("" == atbash_cipher::decode(""));
