@@ -63,6 +63,10 @@ TEST_CASE("decode_more_than_5_characters") {
     REQUIRE("ab56yz" == atbash_cipher::decode("zy56b a"));
 }
 
+TEST_CASE("estimate_decoded_size_of_empty_string") {
+    REQUIRE(0 == atbash_cipher::estimate_decoded_size(""));
+}
+
 #if 1//defined(EXERCISM_RUN_ALL_TESTS)
 TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
 
