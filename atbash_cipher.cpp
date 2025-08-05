@@ -9,7 +9,7 @@ inline bool should_insert_space(const std::string& encoded) {
 }
 
 size_t estimate_encoded_size(const std::string& plain_text) {
-    return plain_text.length();
+    return plain_text.length() + (plain_text.length() / GROUP_SIZE);
 }
 
 inline char atbash_transform(char c) {

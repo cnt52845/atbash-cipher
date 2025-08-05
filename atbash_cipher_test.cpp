@@ -41,6 +41,11 @@ TEST_CASE("estimate_encoded_size_of_short_string") {
     REQUIRE(4 == atbash_cipher::estimate_encoded_size("abcd"));
 }
 
+TEST_CASE("estimate_encoded_size_of_long_string") {
+    REQUIRE(7 == atbash_cipher::estimate_encoded_size("abcdef"));
+    REQUIRE(31 == atbash_cipher::estimate_encoded_size("abcdefghijklmnopqrstuvwxyz"));
+}
+
 
 TEST_CASE("decode_empty_string") {
     REQUIRE("" == atbash_cipher::decode(""));
