@@ -25,6 +25,7 @@ inline char atbash_transform(char c) {
 
 std::string encode(const std::string& plain_text) {
     std::string encoded;
+    encoded.reserve(estimate_encoded_size(plain_text));
 
     for (char c : plain_text) {
         if (!std::isalnum(c)) {
@@ -42,6 +43,7 @@ std::string encode(const std::string& plain_text) {
 
 std::string decode(const std::string& encoded_text) {
     std::string decoded;
+    decoded.reserve(estimate_decoded_size(encoded_text));
 
     for (char c : encoded_text) {
         if (std::isalnum(c)) {
