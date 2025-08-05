@@ -12,8 +12,8 @@ size_t estimate_encoded_size(const std::string& plain_text) {
     return plain_text.length() + (plain_text.length() / GROUP_SIZE);
 }
 
-size_t estimate_decoded_size(const std::string& /*encoded_text*/) {
-    return 0;
+size_t estimate_decoded_size(const std::string& encoded_text) {
+    return encoded_text.length();
 }
 
 inline char atbash_transform(char c) {

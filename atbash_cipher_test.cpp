@@ -67,6 +67,10 @@ TEST_CASE("estimate_decoded_size_of_empty_string") {
     REQUIRE(0 == atbash_cipher::estimate_decoded_size(""));
 }
 
+TEST_CASE("estimate_decoded_size_of_short_string") {
+    REQUIRE(4 == atbash_cipher::estimate_decoded_size("abcd"));
+}
+
 #if 1//defined(EXERCISM_RUN_ALL_TESTS)
 TEST_CASE("encode_yes") { REQUIRE("bvh" == atbash_cipher::encode("yes")); }
 
